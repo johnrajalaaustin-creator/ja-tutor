@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J A Tutor | Upload. Learn. Master.</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: #0b0d17;
+  color: #f5f5fa;
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #25283a;
+}
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #9b83ff; }
+header small { color: #aaa; }
+main { max-width: 1100px; margin: auto; padding: 35px 20px; }
+.welcome { margin-bottom: 30px; }
+.welcome h1 { font-size: 30px; margin-bottom: 10px; }
+.welcome p { color: #aaa; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.card {
+  background: #151827;
+  border: 1px solid #292d43;
+  border-radius: 14px;
+  padding: 22px;
+}
+.card h3 { font-size: 15px; color: #aaa; }
+.number { font-size: 28px; font-weight: bold; margin-top: 12px; }
+.purple { color: #a58bff; }
+.section-title { margin: 30px 0 18px; }
+.upload {
+  border: 2px dashed #6651b9;
+  text-align: center;
+  padding: 38px 15px;
+  border-radius: 15px;
+  background: #151827;
+}
+.upload .symbol { font-size: 38px; margin-bottom: 12px; }
+.upload p { color: #aaa; margin: 10px 0 20px; }
+button, .upload-label {
+  border: none;
+  background: #7958e8;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.upload input { display: none; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+.feature {
+  background: #151827;
+  border: 1px solid #292d43;
+  border-radius: 14px;
+  padding: 22px;
+}
+.feature .symbol { font-size: 27px; }
+.feature h3 { margin: 12px 0 8px; }
+.feature p { color: #aaa; font-size: 14px; line-height: 1.5; }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  border-top: 1px solid #25283a;
+  margin-top: 45px;
+}
+#fileName { color: #b9a7ff; margin-top: 15px; }
+@media(max-width:600px) {
+  .stats { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .welcome h1 { font-size: 25px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">J A <span>Tutor.</span></div>
+  <small>AI STUDY PLATFORM</small>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>Welcome to J A Tutor 👋</h1>
+    <p>Upload. Learn. Master. Your smarter learning journey starts here.</p>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <h3>📚 Study Materials</h3>
+      <div class="number purple" id="materials">0</div>
+    </div>
+    <div class="card">
+      <h3>🃏 Flashcards</h3>
+      <div class="number purple">0</div>
+    </div>
+    <div class="card">
+      <h3>📝 Tests Completed</h3>
+      <div class="number purple">0</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Upload your PDF</h2>
+
+  <section class="upload">
+    <div class="symbol">📄</div>
+    <h3>Turn your PDF into study material</h3>
+    <p>Select a PDF textbook, lecture note, or study document.</p>
+    <label class="upload-label" for="pdf">Choose PDF</label>
+    <input type="file" id="pdf" accept=".pdf,application/pdf">
+    <div id="fileName">No PDF selected yet</div>
+  </section>
+
+  <h2 class="section-title">Your Study Tools</h2>
+
+  <section class="features">
+    <div class="feature">
+      <div class="symbol">🃏</div>
+      <h3>AI Flashcards</h3>
+      <p>Create question-and-answer cards from your PDF documents.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">📝</div>
+      <h3>Practice Tests</h3>
+      <p>Generate multiple-choice and true/false questions.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">✍️</div>
+      <h3>Written Exams</h3>
+      <p>Practice written questions and review explanations.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">📊</div>
+      <h3>Study Progress</h3>
+      <p>Track your learning, results, and revision progress.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>J A Tutor</strong>
+  <p>Upload. Learn. Master.</p>
+  <p>© 2026 J A Tutor. All rights reserved.</p>
+</footer>
+
+<script>
+const pdf = document.getElementById("pdf");
+pdf.addEventListener("change", function() {
+  if (this.files.length > 0) {
+    const file = this.files[0];
+    if (file.type !== "application/pdf") {
+      alert("Please select a PDF file.");
+      this.value = "";
+      return;
+    }
+    document.getElementById("fileName").textContent =
+      "Selected: " + file.name;
+    document.getElementById("materials").textContent = "1";
+  }
+});
+</script>
+
+</body>
+</html>
